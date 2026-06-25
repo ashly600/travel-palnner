@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Planner - Dashboard</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{
+      background:linear-gradient(135deg,#eef5ff,#f9fcff);
+      color:#222;
+    }
+
+    nav{
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      padding:16px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:white;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:15px;
+      font-weight:600;
+    }
+
+    .hero{
+      padding:50px 8%;
+      background:
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+        url('https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1600&auto=format&fit=crop') center/cover;
+      color:white;
+      text-align:center;
+    }
+
+    .hero h1{font-size:42px; margin-bottom:8px;}
+
+    .dashboard{
+      padding:40px 8%;
+    }
+
+    .top-box{
+      background:white;
+      border-radius:20px;
+      padding:25px;
+      box-shadow:0 12px 25px rgba(0,0,0,0.08);
+      margin-bottom:30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .top-box h2{
+      color:#0077ff;
+      margin-bottom:6px;
+    }
+
+    .logout-btn{
+      padding:12px 20px;
+      border:none;
+      border-radius:12px;
+      background:#ff4d4d;
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:22px;
+    }
+
+    .trip-card{
+      background:white;
+      border-radius:18px;
+      padding:22px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.08);
+      border-left:6px solid #0077ff;
+    }
+
+    .trip-card h3{
+      color:#0077ff;
+      margin-bottom:10px;
+    }
+
+    .trip-card p{
+      margin:8px 0;
+      color:#444;
+      line-height:1.5;
+    }
+
+    .empty{
+      text-align:center;
+      padding:40px;
+      background:white;
+      border-radius:20px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.08);
+      color:#666;
+      font-size:18px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h2>Travel Planner</h2>
+    <div>
+      <a href="index.html">Login</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="trip-planner.html">Trip Planner</a>
+      <a href="search.html">Search</a>
+      <a href="budget.html">Budget</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>User Dashboard</h1>
+    <p>View your profile and all planned trips in one place.</p>
+  </section>
+
+  <section class="dashboard">
+    <div class="top-box">
+      <div>
+        <h2 id="welcomeText">Welcome, Traveler</h2>
+        <p id="emailText">Manage your travel plans here.</p>
+      </div>
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+
+    <div id="tripContainer" class="cards"></div>
+  </section>
+
+  <script>
+    const username = localStorage.getItem('travelUser') || 'Traveler';
+    const email = localStorage.getItem('travelEmail') || 'No email saved';
+
+    document.getElementById('welcomeText').innerText = `Welcome, ${username}`;
+    document.getElementById('emailText').innerText = `Email: ${email}`;
+
+    const trips = JSON.parse(localStorage.getItem('plannedTrips')) || [];
+    const container = document.getElementById('tripContainer');
+
+    if(trips.length === 0){
+      container.innerHTML = `
+        <div class="empty">
+          No trips planned yet.<br><br>
+          Go to <b>Trip Planner</b> page and add your first trip.
+        </div>
+      `;
+    }else{
+      trips.forEach(trip => {
+        container.innerHTML += `
+          <div class="trip-card">
+            <h3>${trip.destination}</h3>
+            <p><strong>Name:</strong> ${trip.name}</p>
+            <p><strong>Dates:</strong> ${trip.startDate} to ${trip.endDate}</p>
+            <p><strong>Travelers:</strong> ${trip.travelers}</p>
+            <p><strong>Transport:</strong> ${trip.transport}</p>
+            <p><strong>Notes:</strong> ${trip.notes || 'No notes added'}</p>
+          </div>
+        `;
+      });
+    }
+
+    function logoutUser(){
+      localStorage.removeItem('travelUser');
+      localStorage.removeItem('travelEmail');
+      alert('Logged out successfully');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

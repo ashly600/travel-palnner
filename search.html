@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Planner - Search Destinations</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{
+      background:linear-gradient(135deg,#eef7ff,#f8fbff);
+      color:#222;
+    }
+
+    nav{
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      padding:16px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:white;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:15px;
+      font-weight:600;
+    }
+
+    .hero{
+      padding:60px 20px;
+      text-align:center;
+      background:
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+        url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1600&auto=format&fit=crop') center/cover;
+      color:white;
+    }
+
+    .hero h1{
+      font-size:44px;
+      margin-bottom:10px;
+    }
+
+    .controls{
+      max-width:1100px;
+      margin:30px auto;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      gap:15px;
+    }
+
+    .controls input, .controls select{
+      padding:14px;
+      border-radius:14px;
+      border:1px solid #ccc;
+      outline:none;
+      font-size:15px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.06);
+    }
+
+    .cards{
+      max-width:1100px;
+      margin:20px auto 50px;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:22px;
+    }
+
+    .card{
+      background:white;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 12px 24px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{transform:translateY(-6px);}
+    .card img{
+      width:100%;
+      height:210px;
+      object-fit:cover;
+    }
+
+    .content{
+      padding:18px;
+    }
+
+    .content h3{
+      color:#0077ff;
+      margin-bottom:8px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:7px 12px;
+      background:#edf6ff;
+      color:#0077ff;
+      border-radius:18px;
+      margin:6px 6px 0 0;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    @media(max-width:800px){
+      .controls{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h2>Travel Planner</h2>
+    <div>
+      <a href="index.html">Login</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="trip-planner.html">Trip Planner</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="budget.html">Budget</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Search & Filter Destinations</h1>
+    <p>Find the perfect destination based on your interests, budget and travel style.</p>
+  </section>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search destination name..." onkeyup="filterDestinations()">
+    <select id="categoryFilter" onchange="filterDestinations()">
+      <option value="all">All Categories</option>
+      <option value="Beach">Beach</option>
+      <option value="Hill Station">Hill Station</option>
+      <option value="Nature">Nature</option>
+      <option value="Heritage">Heritage</option>
+      <option value="City">City</option>
+      <option value="Island">Island</option>
+    </select>
+    <select id="budgetFilter" onchange="filterDestinations()">
+      <option value="all">All Budgets</option>
+      <option value="low">Below ₹15,000</option>
+      <option value="medium">₹15,000 - ₹50,000</option>
+      <option value="high">Above ₹50,000</option>
+    </select>
+  </div>
+
+  <div class="cards" id="cardsContainer"></div>
+
+  <script>
+    const destinations = [
+      {name:'Goa', category:'Beach', budget:12000, img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop', desc:'Famous for beaches, nightlife and water activities.'},
+      {name:'Manali', category:'Hill Station', budget:15000, img:'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1200&auto=format&fit=crop', desc:'Snow mountains, cold climate and adventure.'},
+      {name:'Kerala', category:'Nature', budget:14000, img:'https://images.unsplash.com/photo-1532375810709-75b1da00537c?q=80&w=1200&auto=format&fit=crop', desc:'Backwaters, greenery and houseboats.'},
+      {name:'Jaipur', category:'Heritage', budget:10000, img:'https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1200&auto=format&fit=crop', desc:'Palaces, forts and culture.'},
+      {name:'Dubai', category:'City', budget:55000, img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop', desc:'Luxury city with skyscrapers and shopping.'},
+      {name:'Maldives', category:'Island', budget:80000, img:'https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200&auto=format&fit=crop', desc:'Luxury island destination with villas and beaches.'}
+    ];
+
+    function displayDestinations(data){
+      const container = document.getElementById('cardsContainer');
+      container.innerHTML = '';
+
+      if(data.length === 0){
+        container.innerHTML = '<h2 style="grid-column:1/-1;text-align:center;color:#666;">No destinations found</h2>';
+        return;
+      }
+
+      data.forEach(place => {
+        container.innerHTML += `
+          <div class="card">
+            <img src="${place.img}" alt="${place.name}">
+            <div class="content">
+              <h3>${place.name}</h3>
+              <p>${place.desc}</p>
+              <span class="tag">${place.category}</span>
+              <span class="tag">₹${place.budget}</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterDestinations(){
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const budget = document.getElementById('budgetFilter').value;
+
+      const filtered = destinations.filter(place => {
+        const matchesSearch = place.name.toLowerCase().includes(search);
+        const matchesCategory = category === 'all' || place.category === category;
+
+        let matchesBudget = true;
+        if(budget === 'low') matchesBudget = place.budget < 15000;
+        else if(budget === 'medium') matchesBudget = place.budget >= 15000 && place.budget <= 50000;
+        else if(budget === 'high') matchesBudget = place.budget > 50000;
+
+        return matchesSearch && matchesCategory && matchesBudget;
+      });
+
+      displayDestinations(filtered);
+    }
+
+    displayDestinations(destinations);
+  </script>
+</body>
+</html>

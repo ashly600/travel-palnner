@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Planner - Gallery</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{
+      background:linear-gradient(135deg,#f3f9ff,#f9fcff);
+      color:#222;
+    }
+
+    nav{
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      padding:16px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:white;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:16px;
+      font-weight:600;
+    }
+
+    .hero{
+      min-height:40vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero h1{
+      font-size:46px;
+      margin-bottom:10px;
+    }
+
+    .section{
+      padding:50px 8%;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:18px;
+    }
+
+    .gallery-item{
+      position:relative;
+      overflow:hidden;
+      border-radius:18px;
+      box-shadow:0 12px 24px rgba(0,0,0,0.1);
+      cursor:pointer;
+    }
+
+    .gallery-item img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      transition:0.5s;
+      display:block;
+    }
+
+    .gallery-item:hover img{
+      transform:scale(1.08);
+    }
+
+    .overlay{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      padding:16px;
+      background:linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      color:white;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.9);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:9999;
+      padding:20px;
+    }
+
+    .lightbox img{
+      max-width:90%;
+      max-height:85vh;
+      border-radius:16px;
+      box-shadow:0 10px 30px rgba(255,255,255,0.12);
+    }
+
+    .close{
+      position:absolute;
+      top:25px;
+      right:30px;
+      font-size:35px;
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h2>Travel Planner</h2>
+    <div>
+      <a href="index.html">Login</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="trip-planner.html">Trip Planner</a>
+      <a href="search.html">Search</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="budget.html">Budget</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Destination Gallery</h1>
+      <p>Beautiful travel inspirations for your next vacation.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="gallery">
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" alt="Goa">
+        <div class="overlay">Goa</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1200&auto=format&fit=crop" alt="Manali">
+        <div class="overlay">Manali</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?q=80&w=1200&auto=format&fit=crop" alt="Kerala">
+        <div class="overlay">Kerala</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1200&auto=format&fit=crop" alt="Jaipur">
+        <div class="overlay">Jaipur</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop" alt="Dubai">
+        <div class="overlay">Dubai</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200&auto=format&fit=crop" alt="Maldives">
+        <div class="overlay">Maldives</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Preview">
+  </div>
+
+  <script>
+    function openLightbox(element){
+      const imgSrc = element.querySelector('img').src;
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox(){
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

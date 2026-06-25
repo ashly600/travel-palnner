@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Planner - Login / Signup</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1000px;
+      min-height:600px;
+      background:rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px);
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 20px 50px rgba(0,0,0,0.35);
+      display:grid;
+      grid-template-columns:1fr 1fr;
+    }
+
+    .left{
+      padding:50px;
+      color:white;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:linear-gradient(135deg, rgba(0,123,255,0.35), rgba(0,200,150,0.25));
+    }
+
+    .left h1{
+      font-size:42px;
+      margin-bottom:18px;
+    }
+
+    .left p{
+      font-size:17px;
+      line-height:1.7;
+      color:#f1f1f1;
+    }
+
+    .left ul{
+      margin-top:20px;
+      padding-left:20px;
+      line-height:1.9;
+      font-size:16px;
+    }
+
+    .right{
+      background:rgba(255,255,255,0.92);
+      padding:40px 30px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      position:relative;
+    }
+
+    .tabs{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-bottom:25px;
+    }
+
+    .tabs button{
+      padding:12px 24px;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:600;
+      background:#e8eef5;
+      color:#333;
+      transition:0.3s;
+    }
+
+    .tabs button.active{
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      color:white;
+      box-shadow:0 8px 20px rgba(0,119,255,0.3);
+    }
+
+    .form-box{
+      display:none;
+      animation:fade 0.4s ease;
+    }
+
+    .form-box.active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{opacity:0; transform:translateY(10px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .form-box h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:#1f2d3d;
+    }
+
+    .input-group{
+      margin-bottom:16px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:6px;
+      color:#444;
+      font-weight:600;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:13px 15px;
+      border:1px solid #ccc;
+      border-radius:12px;
+      outline:none;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .input-group input:focus{
+      border-color:#0077ff;
+      box-shadow:0 0 0 4px rgba(0,119,255,0.12);
+    }
+
+    .btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      color:white;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 22px rgba(0,119,255,0.25);
+    }
+
+    .small-text{
+      text-align:center;
+      margin-top:15px;
+      color:#555;
+      font-size:14px;
+    }
+
+    .nav-links{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      text-align:center;
+      padding:12px;
+      border-radius:12px;
+      background:#f3f7fb;
+      color:#0077ff;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      background:#0077ff;
+      color:white;
+    }
+
+    @media(max-width:900px){
+      .container{
+        grid-template-columns:1fr;
+      }
+      .left{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="left">
+      <h1>Travel Planner</h1>
+      <p>Plan your dream journey with a stylish travel planner website. Explore destinations, create trips, manage budgets and enjoy your personalized travel dashboard.</p>
+      <ul>
+        <li>Login & Signup</li>
+        <li>Destination Listing</li>
+        <li>Trip Planning Form</li>
+        <li>Search & Filter Destinations</li>
+        <li>User Dashboard</li>
+        <li>Budget Calculator</li>
+        <li>Destination Gallery</li>
+      </ul>
+    </div>
+
+    <div class="right">
+      <div class="tabs">
+        <button class="active" onclick="showForm('login')">Login</button>
+        <button onclick="showForm('signup')">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login" class="form-box active">
+        <h2>Welcome Back</h2>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password">
+        </div>
+        <button class="btn" onclick="loginUser()">Login</button>
+        <p class="small-text">Demo login will save your email as username.</p>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signup" class="form-box">
+        <h2>Create Account</h2>
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Enter your name">
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="Create password">
+        </div>
+        <button class="btn" onclick="signupUser()">Sign Up</button>
+      </div>
+
+      <div class="nav-links">
+        <a href="destinations.html">Destinations</a>
+        <a href="trip-planner.html">Trip Planner</a>
+        <a href="search.html">Search</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="budget.html">Budget</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showForm(type){
+      document.querySelectorAll('.form-box').forEach(box => box.classList.remove('active'));
+      document.querySelectorAll('.tabs button').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(type).classList.add('active');
+
+      if(type === 'login'){
+        document.querySelectorAll('.tabs button')[0].classList.add('active');
+      }else{
+        document.querySelectorAll('.tabs button')[1].classList.add('active');
+      }
+    }
+
+    function signupUser(){
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value.trim();
+
+      if(name === '' || email === '' || password === ''){
+        alert('Please fill all signup fields');
+        return;
+      }
+
+      localStorage.setItem('travelUser', name);
+      localStorage.setItem('travelEmail', email);
+      alert('Signup successful! Now go to Dashboard or Login.');
+      window.location.href = 'dashboard.html';
+    }
+
+    function loginUser(){
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if(email === '' || password === ''){
+        alert('Please enter email and password');
+        return;
+      }
+
+      let username = email.split('@')[0];
+      localStorage.setItem('travelUser', username);
+      localStorage.setItem('travelEmail', email);
+
+      alert('Login successful!');
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Planner - Destinations</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{
+      background:linear-gradient(135deg,#f4fbff,#eef6ff);
+      color:#222;
+    }
+
+    nav{
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      padding:15px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:white;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    nav h2{font-size:28px;}
+    nav .links a{
+      color:white;
+      text-decoration:none;
+      margin-left:18px;
+      font-weight:600;
+    }
+
+    .hero{
+      min-height:40vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero h1{
+      font-size:48px;
+      margin-bottom:10px;
+    }
+
+    .hero p{
+      font-size:18px;
+      max-width:800px;
+    }
+
+    .section{
+      padding:50px 8%;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 20px 30px rgba(0,0,0,0.12);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:18px;
+    }
+
+    .card-content h3{
+      margin-bottom:8px;
+      color:#0077ff;
+    }
+
+    .card-content p{
+      color:#555;
+      line-height:1.6;
+      margin-bottom:12px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:20px;
+      background:#eef6ff;
+      color:#0077ff;
+      font-weight:600;
+      margin-right:8px;
+      margin-top:6px;
+    }
+
+    .book-btn{
+      margin-top:14px;
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      color:white;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    footer{
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:30px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h2>Travel Planner</h2>
+    <div class="links">
+      <a href="index.html">Login</a>
+      <a href="trip-planner.html">Trip Planner</a>
+      <a href="search.html">Search</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="budget.html">Budget</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Explore Dream Destinations</h1>
+      <p>Choose from beautiful travel locations across beaches, hills, cities and cultural hotspots for your next unforgettable trip.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="font-size:36px; color:#1f2937;">Popular Destinations</h2>
+
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" alt="Goa">
+        <div class="card-content">
+          <h3>Goa</h3>
+          <p>Sunny beaches, nightlife, water sports and coastal vibes make Goa a favorite destination.</p>
+          <span class="badge">Beach</span>
+          <span class="badge">₹12,000+</span><br>
+          <a class="book-btn" href="trip-planner.html">Plan Trip</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1200&auto=format&fit=crop" alt="Manali">
+        <div class="card-content">
+          <h3>Manali</h3>
+          <p>Snowy mountains, cool weather, scenic roads and adventure activities in Himachal.</p>
+          <span class="badge">Hill Station</span>
+          <span class="badge">₹15,000+</span><br>
+          <a class="book-btn" href="trip-planner.html">Plan Trip</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?q=80&w=1200&auto=format&fit=crop" alt="Kerala">
+        <div class="card-content">
+          <h3>Kerala</h3>
+          <p>Backwaters, greenery, houseboats and relaxing nature experiences for all travelers.</p>
+          <span class="badge">Nature</span>
+          <span class="badge">₹14,000+</span><br>
+          <a class="book-btn" href="trip-planner.html">Plan Trip</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1200&auto=format&fit=crop" alt="Jaipur">
+        <div class="card-content">
+          <h3>Jaipur</h3>
+          <p>Royal palaces, forts, heritage architecture and vibrant cultural shopping experience.</p>
+          <span class="badge">Heritage</span>
+          <span class="badge">₹10,000+</span><br>
+          <a class="book-btn" href="trip-planner.html">Plan Trip</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop" alt="Dubai">
+        <div class="card-content">
+          <h3>Dubai</h3>
+          <p>Luxury cityscape, desert safari, modern attractions and world-class shopping.</p>
+          <span class="badge">City</span>
+          <span class="badge">₹55,000+</span><br>
+          <a class="book-btn" href="trip-planner.html">Plan Trip</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200&auto=format&fit=crop" alt="Maldives">
+        <div class="card-content">
+          <h3>Maldives</h3>
+          <p>Crystal clear water, water villas and premium honeymoon and luxury travel experience.</p>
+          <span class="badge">Island</span>
+          <span class="badge">₹80,000+</span><br>
+          <a class="book-btn" href="trip-planner.html">Plan Trip</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Travel Planner Website | Destination Listing Page
+  </footer>
+</body>
+</html>
